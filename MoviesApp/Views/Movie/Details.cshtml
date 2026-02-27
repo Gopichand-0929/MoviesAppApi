@@ -1,0 +1,26 @@
+﻿@* Student Name: Gopichand Bollipalli *@
+@* Student ID: 8981927 *@
+@model MoviesApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h2>@Model.Title</h2>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <img src="@Model.ImgUrl" alt="@Model.Title" class="img-fluid rounded shadow-sm" />
+    </div>
+
+    <div class="col-md-8">
+        <p><strong>Genre:</strong> @Model.Genre</p>
+        <p><strong>Release Year:</strong> @Model.ReleaseYear</p>
+
+        <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-warning" asp-controller="Movie" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="btn btn-danger" asp-controller="Movie" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            <a class="btn btn-outline-secondary" asp-controller="Movie" asp-action="Index">Back to List</a>
+        </div>
+    </div>
+</div>

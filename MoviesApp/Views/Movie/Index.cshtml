@@ -1,0 +1,56 @@
+﻿@* Student Name: Gopichand Bollipalli *@
+@* Student ID: 8981927 *@
+@model IEnumerable<MoviesApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Movies</h2>
+    <a class="btn btn-primary" asp-controller="Movie" asp-action="Create">Add New Movie</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No movies found. Click <strong>"Add New Movie"</strong> to create one.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var m in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+
+                    
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@m.Id" class="text-decoration-none">
+                        <img src="@m.ImgUrl"
+                             class="card-img-top"
+                             alt="@m.Title"
+                             style="height: 360px; object-fit: cover;" />
+                    </a>
+
+                    <div class="card-body">
+                        <h5 class="card-title">@m.Title</h5>
+                        <p class="card-text mb-1"><strong>Genre:</strong> @m.Genre</p>
+                        <p class="card-text"><strong>Release Year:</strong> @m.ReleaseYear</p>
+                    </div>
+
+                    <div class="card-footer d-flex gap-2">
+                        <a class="btn btn-outline-secondary btn-sm"
+                           asp-controller="Movie" asp-action="Details" asp-route-id="@m.Id">Details</a>
+
+                        <a class="btn btn-outline-warning btn-sm"
+                           asp-controller="Movie" asp-action="Edit" asp-route-id="@m.Id">Edit</a>
+
+                        <a class="btn btn-outline-danger btn-sm"
+                           asp-controller="Movie" asp-action="Delete" asp-route-id="@m.Id">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
