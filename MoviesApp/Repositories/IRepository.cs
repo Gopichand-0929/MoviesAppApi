@@ -9,7 +9,8 @@ namespace MoviesApp.Repositories
 {
     public interface IRepository
     {
-        IEnumerable<Movie> GetAll();
+        IEnumerable<Movie> GetPaged(int pageNumber, int pageSize);
+        int GetTotalCount();
         Movie? GetById(int id);
         void Add(Movie movie);
         void Update(Movie movie);

@@ -18,18 +18,44 @@ namespace MoviesApp.Repositories
             _db = db;
         }
 
-        public IEnumerable<Movie> GetAll()
-            => _db.Movies.AsNoTracking().OrderBy(m => m.Title).ToList();
+        public IEnumerable<Movie> GetPaged(int pageNumber, int pageSize)
+        {
+            return _db.Movies
+                .AsNoTracking()
+                .OrderBy(m => m.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+        }
+
+        public int GetTotalCount()
+        {
+            return _db.Movies.Count();
+        }
 
         public Movie? GetById(int id)
-            => _db.Movies.FirstOrDefault(m => m.Id == id);
+        {
+            return _db.Movies.FirstOrDefault(m => m.Id == id);
+        }
 
-        public void Add(Movie movie) => _db.Movies.Add(movie);
+        public void Add(Movie movie)
+        {
+            _db.Movies.Add(movie);
+        }
 
-        public void Update(Movie movie) => _db.Movies.Update(movie);
+        public void Update(Movie movie)
+        {
+            _db.Movies.Update(movie);
+        }
 
-        public void Delete(Movie movie) => _db.Movies.Remove(movie);
+        public void Delete(Movie movie)
+        {
+            _db.Movies.Remove(movie);
+        }
 
-        public void Save() => _db.SaveChanges();
+        public void Save()
+        {
+            _db.SaveChanges();
+        }
     }
 }
